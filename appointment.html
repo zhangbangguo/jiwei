@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>维修预约系统</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- 加载动画容器 -->
+    <div id="loading-container" class="loading-container">
+        <div class="text-center">
+            <div class="loading-spinner text-primary"></div>
+            <p class="mt-2">加载中...</p>
+        </div>
+    </div>
+    
+    <header class="bg-primary text-white p-3">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>设备维修预约</h1>
+                <a href="index.html" class="btn btn-light">返回首页</a>
+            </div>
+            <nav>
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link text-white" href="repair.html">维修登记</a></li>
+                    <li class="nav-item"><a class="nav-link text-white active" href="appointment.html">维修预约</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container my-4">
+        <section id="appointment-form" class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">维修预约表</h2>
+            </div>
+            <div class="card-body">
+                <form id="appointment-form">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">预约类型</label>
+                        <div class="d-flex gap-4 mt-2">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="appointment-type" id="type-onsite" value="onsite" checked>
+                                <label class="form-check-label" for="type-onsite">
+                                    <span class="badge bg-primary me-1"><i class="bi bi-house-door"></i></span> 上门维修
+                                </label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="appointment-type" id="type-offline" value="offline">
+                                <label class="form-check-label" for="type-offline">
+                                    <span class="badge bg-success me-1"><i class="bi bi-tools"></i></span> 线下维修
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="appointment-name" class="form-label">姓名</label>
+                            <input type="text" class="form-control" id="appointment-name" name="appointment-name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="appointment-student-id" class="form-label">学号</label>
+                            <input type="text" class="form-control" id="appointment-student-id" name="appointment-student-id" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="appointment-college" class="form-label">学院</label>
+                            <input type="text" class="form-control" id="appointment-college" name="appointment-college" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="appointment-major-class" class="form-label">专业班级</label>
+                            <input type="text" class="form-control" id="appointment-major-class" name="appointment-major-class" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="appointment-phone" class="form-label">联系电话</label>
+                            <input type="tel" class="form-control" id="appointment-phone" name="appointment-phone" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="appointment-device" class="form-label">设备型号</label>
+                            <input type="text" class="form-control" id="appointment-device" name="appointment-device" required>
+                        </div>
+                    </div>
+                    
+                    <div id="dorm-section" class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="appointment-dorm" class="form-label">宿舍号</label>
+                            <input type="text" class="form-control" id="appointment-dorm" name="appointment-dorm" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="appointment-date" class="form-label">预约日期</label>
+                            <input type="date" class="form-control" id="appointment-date" name="appointment-date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="appointment-warranty" class="form-label">是否在保</label>
+                            <select class="form-select" id="appointment-warranty" name="appointment-warranty" required>
+                                <option value="">请选择</option>
+                                <option value="是">是</option>
+                                <option value="否">否</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="appointment-repair-type" class="form-label">维修项目</label>
+                            <select class="form-select" id="appointment-repair-type" name="appointment-repair-type" required>
+                                <option value="">请选择</option>
+                                <option value="硬件维修">硬件维修</option>
+                                <option value="软件问题">软件问题</option>
+                                <option value="系统安装">系统安装</option>
+                                <option value="网络问题">网络问题</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="appointment-issue" class="form-label">问题描述</label>
+                        <textarea class="form-control" id="appointment-issue" name="appointment-issue" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">提交预约</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <section id="appointment-records" class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">预约记录查询</h2>
+            </div>
+            <div class="card-body">
+                <div class="mb-3 row">
+                    <div class="col-md-8">
+                        <input type="text" id="appointment-search-input" class="form-control" placeholder="输入学号或姓名搜索">
+                    </div>
+                    <div class="col-md-4">
+                        <button id="appointment-search-btn" class="btn btn-primary me-2">搜索</button>
+                        <button id="appointment-export-btn" class="btn btn-success">导出Excel</button>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table id="appointment-records-table" class="table table-striped table-hover border">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>姓名</th>
+                                <th>学号</th>
+                                <th>学院</th>
+                                <th>设备型号</th>
+                                <th>维修项目</th>
+                                <th>是否上门维修</th>
+                                <th>宿舍号</th>
+                                <th>提交时间</th>
+                                <th class="text-center">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 记录将通过JS动态加载 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-light py-3 mt-4">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 兰州交通大学电子与信息工程学院青年志愿者协会</p>
+        </div>
+    </footer>
+
+    <!-- 编辑预约的模态框 -->
+    <div class="modal fade" id="editAppointmentModal" tabindex="-1" aria-labelledby="editAppointmentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="editAppointmentModalLabel">编辑预约记录</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-appointment-form">
+                        <input type="hidden" id="edit-appointment-index">
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">预约类型</label>
+                            <div class="d-flex gap-4 mt-2">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="edit-appointment-type" id="edit-type-onsite" value="onsite">
+                                    <label class="form-check-label" for="edit-type-onsite">
+                                        <span class="badge bg-primary me-1"><i class="bi bi-house-door"></i></span> 上门维修
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="edit-appointment-type" id="edit-type-offline" value="offline">
+                                    <label class="form-check-label" for="edit-type-offline">
+                                        <span class="badge bg-success me-1"><i class="bi bi-tools"></i></span> 线下维修
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-appointment-name" class="form-label">姓名</label>
+                                <input type="text" class="form-control" id="edit-appointment-name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-appointment-student-id" class="form-label">学号</label>
+                                <input type="text" class="form-control" id="edit-appointment-student-id" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-appointment-college" class="form-label">学院</label>
+                                <input type="text" class="form-control" id="edit-appointment-college" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-appointment-major-class" class="form-label">专业班级</label>
+                                <input type="text" class="form-control" id="edit-appointment-major-class" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-appointment-phone" class="form-label">联系电话</label>
+                                <input type="tel" class="form-control" id="edit-appointment-phone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-appointment-device" class="form-label">设备型号</label>
+                                <input type="text" class="form-control" id="edit-appointment-device" required>
+                            </div>
+                        </div>
+                        
+                        <div id="edit-dorm-section" class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-appointment-dorm" class="form-label">宿舍号</label>
+                                <input type="text" class="form-control" id="edit-appointment-dorm">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-appointment-date" class="form-label">预约日期</label>
+                                <input type="date" class="form-control" id="edit-appointment-date" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-appointment-warranty" class="form-label">是否在保</label>
+                                <select class="form-select" id="edit-appointment-warranty" required>
+                                    <option value="是">是</option>
+                                    <option value="否">否</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-appointment-repair-type" class="form-label">维修项目</label>
+                                <select class="form-select" id="edit-appointment-repair-type" required>
+                                    <option value="硬件维修">硬件维修</option>
+                                    <option value="软件问题">软件问题</option>
+                                    <option value="系统安装">系统安装</option>
+                                    <option value="网络问题">网络问题</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="edit-appointment-issue" class="form-label">问题描述</label>
+                            <textarea class="form-control" id="edit-appointment-issue" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="save-appointment-edit">保存更改</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/appointment.js"></script>
+</body>
+</html>

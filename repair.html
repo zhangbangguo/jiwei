@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>维修登记系统</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- 加载动画容器 -->
+    <div id="loading-container" class="loading-container">
+        <div class="text-center">
+            <div class="loading-spinner text-primary"></div>
+            <p class="mt-2">加载中...</p>
+        </div>
+    </div>
+    
+    <header class="bg-primary text-white p-3">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>设备维修登记</h1>
+                <a href="index.html" class="btn btn-light">返回首页</a>
+            </div>
+            <nav>
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link text-white active" href="repair.html">维修登记</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="appointment.html">维修预约</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container my-4">
+        <section id="repair-form" class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">维修登记表</h2>
+            </div>
+            <div class="card-body">
+                <form id="register-form">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">姓名</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="student-id" class="form-label">学号</label>
+                            <input type="text" class="form-control" id="student-id" name="student-id" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="college" class="form-label">学院</label>
+                            <input type="text" class="form-control" id="college" name="college" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="major-class" class="form-label">专业班级</label>
+                            <input type="text" class="form-control" id="major-class" name="major-class" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">联系电话</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="device-model" class="form-label">设备型号</label>
+                            <input type="text" class="form-control" id="device-model" name="device-model" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="warranty" class="form-label">是否在保</label>
+                            <select class="form-select" id="warranty" name="warranty" required>
+                                <option value="">请选择</option>
+                                <option value="是">是</option>
+                                <option value="否">否</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="repair-type" class="form-label">维修项目</label>
+                            <select class="form-select" id="repair-type" name="repair-type" required>
+                                <option value="">请选择</option>
+                                <option value="硬件维修">硬件维修</option>
+                                <option value="软件问题">软件问题</option>
+                                <option value="系统安装">系统安装</option>
+                                <option value="网络问题">网络问题</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="issue" class="form-label">问题描述</label>
+                        <textarea class="form-control" id="issue" name="issue" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">提交登记</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        
+        <section id="records" class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">维修记录查询</h2>
+            </div>
+            <div class="card-body">
+                <div class="mb-3 row">
+                    <div class="col-md-8">
+                        <input type="text" id="search-input" class="form-control" placeholder="输入学号或姓名搜索">
+                    </div>
+                    <div class="col-md-4">
+                        <button id="search-btn" class="btn btn-primary me-2">搜索</button>
+                        <button id="export-btn" class="btn btn-success">导出Excel</button>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table id="records-table" class="table table-striped table-hover border">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>姓名</th>
+                                <th>学号</th>
+                                <th>学院</th>
+                                <th>设备型号</th>
+                                <th>维修项目</th>
+                                <th>提交时间</th>
+                                <th class="text-center">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 记录将通过JS动态加载 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-light py-3 mt-4">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 兰州交通大学电子与信息工程学院青年志愿者协会</p>
+        </div>
+    </footer>
+
+    <!-- 编辑记录的模态框 -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="editModalLabel">编辑维修记录</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-form">
+                        <input type="hidden" id="edit-index">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-name" class="form-label">姓名</label>
+                                <input type="text" class="form-control" id="edit-name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-student-id" class="form-label">学号</label>
+                                <input type="text" class="form-control" id="edit-student-id" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-college" class="form-label">学院</label>
+                                <input type="text" class="form-control" id="edit-college" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-major-class" class="form-label">专业班级</label>
+                                <input type="text" class="form-control" id="edit-major-class" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-phone" class="form-label">联系电话</label>
+                                <input type="tel" class="form-control" id="edit-phone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-device-model" class="form-label">设备型号</label>
+                                <input type="text" class="form-control" id="edit-device-model" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="edit-warranty" class="form-label">是否在保</label>
+                                <select class="form-select" id="edit-warranty" required>
+                                    <option value="是">是</option>
+                                    <option value="否">否</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="edit-repair-type" class="form-label">维修项目</label>
+                                <select class="form-select" id="edit-repair-type" required>
+                                    <option value="硬件维修">硬件维修</option>
+                                    <option value="软件问题">软件问题</option>
+                                    <option value="系统安装">系统安装</option>
+                                    <option value="网络问题">网络问题</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="edit-issue" class="form-label">问题描述</label>
+                            <textarea class="form-control" id="edit-issue" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="save-edit">保存更改</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/repair.js"></script>
+</body>
+</html>

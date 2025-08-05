@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设备维修管理系统</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .feature-card {
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #0d6efd;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: rgba(13, 110, 253, 0.1);
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            background-color: #0d6efd;
+            color: white;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-primary text-white p-3">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>设备维修管理系统</h1>
+                <a href="index.html" class="btn btn-light">返回首页</a>
+            </div>
+            <nav>
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link text-white" href="repair.html">维修登记</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="appointment.html">维修预约</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- 加载动画容器 -->
+    <div id="loading-container" class="loading-container">
+        <div class="text-center">
+            <div class="loading-spinner text-primary"></div>
+            <p class="mt-2">加载中...</p>
+        </div>
+    </div>
+    
+
+
+    <section class="hero-section">
+        <div class="container">
+            <h2 class="display-4 mb-4">欢迎使用设备维修管理系统</h2>
+            <p class="lead mb-5">兰州交通大学电子与信息工程学院青年志愿者协会为您提供专业的设备维修服务</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="repair.html" class="btn btn-primary btn-lg">维修登记</a>
+                <a href="appointment.html" class="btn btn-outline-primary btn-lg">维修预约</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">我们的服务</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon"><i class="bi bi-clipboard-check"></i></div>
+                            <h3 class="card-title">维修登记</h3>
+                            <p class="card-text">提交您的设备维修信息，我们将尽快为您处理。支持查询、编辑和导出记录。</p>
+                            <a href="repair.html" class="btn btn-primary">立即登记</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon"><i class="bi bi-house-door"></i></div>
+                            <h3 class="card-title">上门维修</h3>
+                            <p class="card-text">提供便捷的上门维修服务，只需填写宿舍号和联系方式，我们将上门为您解决问题。</p>
+                            <a href="appointment.html" class="btn btn-primary">预约上门</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <div class="card-body text-center">
+                            <div class="feature-icon"><i class="bi bi-tools"></i></div>
+                            <h3 class="card-title">线下维修</h3>
+                            <p class="card-text">对于复杂问题，可预约线下维修服务，我们的专业团队将为您提供全面的技术支持。</p>
+                            <a href="appointment.html" class="btn btn-primary">线下预约</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">常见问题</h2>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            如何选择维修方式？
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            根据您的需求选择合适的维修方式。如果您希望在宿舍内解决问题，可以选择上门维修；如果问题较为复杂或需要专业设备，建议选择线下维修。
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            维修服务的时间安排？
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            我们的维修服务时间为周一至周五的9:00-17:00，周末10:00-15:00。预约后，我们会在24小时内与您联系确认具体时间。
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            如何查询我的维修记录？
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            在维修登记或维修预约页面，您可以通过学号或姓名搜索您的维修记录。系统支持编辑、删除和导出Excel表格功能。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 mt-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>联系我们</h5>
+                    <p>地址：兰州交通大学电子与信息工程学院</p>
+                    <p>电话：0931-XXXXXXXX</p>
+                    <p>邮箱：volunteer@lzjtu.edu.cn</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>关注我们</h5>
+                    <p>微信公众号：兰交大电信青协</p>
+                    <p>QQ群：XXXXXXXXX</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 兰州交通大学电子与信息工程学院青年志愿者协会</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
